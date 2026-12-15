@@ -6778,12 +6778,11 @@ void convertRilSignalStrengthToHalV5(void *response, size_t responseLen,
 
     signalStrength.gw.signalStrength = gsmSignalStrength;
     signalStrength.gw.bitErrorRate = rilSignalStrength->GW_SignalStrength.bitErrorRate;
-    signalStrength.cdma.dbm = cdmaDbm;
-    signalStrength.cdma.ecio = rilSignalStrength->CDMA_SignalStrength.ecio;
-    signalStrength.evdo.dbm = evdoDbm;
-    signalStrength.evdo.ecio = rilSignalStrength->EVDO_SignalStrength.ecio;
-    signalStrength.evdo.signalNoiseRatio =
-            rilSignalStrength->EVDO_SignalStrength.signalNoiseRatio;
+    signalStrength.cdma.dbm = INT_MAX; (void)cdmaDbm; // trelte: GSM-only modem, no CDMA
+    signalStrength.cdma.ecio = INT_MAX;
+    signalStrength.evdo.dbm = INT_MAX; (void)evdoDbm;
+    signalStrength.evdo.ecio = INT_MAX;
+    signalStrength.evdo.signalNoiseRatio = INT_MAX;
     signalStrength.lte.signalStrength = 99;
     signalStrength.lte.rsrp = INT_MAX;
     signalStrength.lte.rsrq = INT_MAX;
@@ -6861,12 +6860,11 @@ void convertRilSignalStrengthToHalV6(void *response, size_t responseLen,
 
     signalStrength.gw.signalStrength = gsmSignalStrength;
     signalStrength.gw.bitErrorRate = rilSignalStrength->GW_SignalStrength.bitErrorRate;
-    signalStrength.cdma.dbm = cdmaDbm;
-    signalStrength.cdma.ecio = rilSignalStrength->CDMA_SignalStrength.ecio;
-    signalStrength.evdo.dbm = evdoDbm;
-    signalStrength.evdo.ecio = rilSignalStrength->EVDO_SignalStrength.ecio;
-    signalStrength.evdo.signalNoiseRatio =
-            rilSignalStrength->EVDO_SignalStrength.signalNoiseRatio;
+    signalStrength.cdma.dbm = INT_MAX; (void)cdmaDbm; // trelte: GSM-only modem, no CDMA
+    signalStrength.cdma.ecio = INT_MAX;
+    signalStrength.evdo.dbm = INT_MAX; (void)evdoDbm;
+    signalStrength.evdo.ecio = INT_MAX;
+    signalStrength.evdo.signalNoiseRatio = INT_MAX;
     signalStrength.lte.signalStrength = rilSignalStrength->LTE_SignalStrength.signalStrength;
     signalStrength.lte.rsrp = rilSignalStrength->LTE_SignalStrength.rsrp;
     signalStrength.lte.rsrq = rilSignalStrength->LTE_SignalStrength.rsrq;
@@ -6944,18 +6942,17 @@ void convertRilSignalStrengthToHalV8(void *response, size_t responseLen,
 
     signalStrength.gw.signalStrength = gsmSignalStrength;
     signalStrength.gw.bitErrorRate = rilSignalStrength->GW_SignalStrength.bitErrorRate;
-    signalStrength.cdma.dbm = cdmaDbm;
-    signalStrength.cdma.ecio = rilSignalStrength->CDMA_SignalStrength.ecio;
-    signalStrength.evdo.dbm = evdoDbm;
-    signalStrength.evdo.ecio = rilSignalStrength->EVDO_SignalStrength.ecio;
-    signalStrength.evdo.signalNoiseRatio =
-            rilSignalStrength->EVDO_SignalStrength.signalNoiseRatio;
+    signalStrength.cdma.dbm = INT_MAX; (void)cdmaDbm; // trelte: GSM-only modem, no CDMA
+    signalStrength.cdma.ecio = INT_MAX;
+    signalStrength.evdo.dbm = INT_MAX; (void)evdoDbm;
+    signalStrength.evdo.ecio = INT_MAX;
+    signalStrength.evdo.signalNoiseRatio = INT_MAX;
     signalStrength.lte.signalStrength = rilSignalStrength->LTE_SignalStrength.signalStrength;
     signalStrength.lte.rsrp = rilSignalStrength->LTE_SignalStrength.rsrp;
     signalStrength.lte.rsrq = rilSignalStrength->LTE_SignalStrength.rsrq;
     signalStrength.lte.rssnr = rilSignalStrength->LTE_SignalStrength.rssnr;
     signalStrength.lte.cqi = rilSignalStrength->LTE_SignalStrength.cqi;
-    signalStrength.lte.timingAdvance = rilSignalStrength->LTE_SignalStrength.timingAdvance;
+    signalStrength.lte.timingAdvance = (rilSignalStrength->LTE_SignalStrength.rsrp == INT_MAX || rilSignalStrength->LTE_SignalStrength.timingAdvance < 0) ? INT_MAX : rilSignalStrength->LTE_SignalStrength.timingAdvance;
     signalStrength.tdScdma.rscp = INT_MAX;
 }
 
@@ -7027,18 +7024,17 @@ void convertRilSignalStrengthToHalV10(void *response, size_t responseLen,
 
     signalStrength.gw.signalStrength = gsmSignalStrength;
     signalStrength.gw.bitErrorRate = rilSignalStrength->GW_SignalStrength.bitErrorRate;
-    signalStrength.cdma.dbm = cdmaDbm;
-    signalStrength.cdma.ecio = rilSignalStrength->CDMA_SignalStrength.ecio;
-    signalStrength.evdo.dbm = evdoDbm;
-    signalStrength.evdo.ecio = rilSignalStrength->EVDO_SignalStrength.ecio;
-    signalStrength.evdo.signalNoiseRatio =
-            rilSignalStrength->EVDO_SignalStrength.signalNoiseRatio;
+    signalStrength.cdma.dbm = INT_MAX; (void)cdmaDbm; // trelte: GSM-only modem, no CDMA
+    signalStrength.cdma.ecio = INT_MAX;
+    signalStrength.evdo.dbm = INT_MAX; (void)evdoDbm;
+    signalStrength.evdo.ecio = INT_MAX;
+    signalStrength.evdo.signalNoiseRatio = INT_MAX;
     signalStrength.lte.signalStrength = rilSignalStrength->LTE_SignalStrength.signalStrength;
     signalStrength.lte.rsrp = rilSignalStrength->LTE_SignalStrength.rsrp;
     signalStrength.lte.rsrq = rilSignalStrength->LTE_SignalStrength.rsrq;
     signalStrength.lte.rssnr = rilSignalStrength->LTE_SignalStrength.rssnr;
     signalStrength.lte.cqi = rilSignalStrength->LTE_SignalStrength.cqi;
-    signalStrength.lte.timingAdvance = rilSignalStrength->LTE_SignalStrength.timingAdvance;
+    signalStrength.lte.timingAdvance = (rilSignalStrength->LTE_SignalStrength.rsrp == INT_MAX || rilSignalStrength->LTE_SignalStrength.timingAdvance < 0) ? INT_MAX : rilSignalStrength->LTE_SignalStrength.timingAdvance;
     signalStrength.tdScdma.rscp = rilSignalStrength->TD_SCDMA_SignalStrength.rscp;
 }
 
